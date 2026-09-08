@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.UserMapper">
+
+    <!--    resultType:单条记录所封装的类型-->
+  <select id="selectByMoHu" resultType="com.itheima.pojo.User">
+      select *
+      from user
+      <where>
+      <if test="name != null">
+          name like '%${name}%'
+      </if>
+       <if test="gender != null">
+        and gender = #{gender}
+       </if>
+      <if test="ageDown != null and ageUp != null">
+        and age between #{ageDown} and #{ageUp}
+      </if>
+      </where>
+      order by age desc
+  </select>
+    <delete id="deleteByIds">
+        delete from user where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+           #{id}
+        </foreach>
+    </delete>
+</mapper>
